@@ -2,6 +2,17 @@
 
 Give your ChatGPT Dot this link to try a private, two-way status check with a running [Oh My Pi (OMP)](https://github.com/can1357/oh-my-pi) session. There’s nothing to install from this repo. The Dot needs an existing authorized way to run commands on the same computer and OS account as OMP. The target session must be live, and OMP’s cross-instance messaging must already be enabled.
 
+
+## Where the relay runs
+
+**Run the relay on the worker’s machine, under the same OS account as the live OMP session.** That’s where OMP must already be installed and where both sessions use the same local OMP daemon. Cross-instance messaging must already be enabled on both ends.
+
+- **Direct:** If your Dot is connected to the worker’s machine and can run commands as that account, it can start the relay there.
+- **Over SSH:** If your Dot is connected to a different computer, it can use an existing authorized SSH connection to run the relay on the worker. The computer it connects through doesn’t need OMP installed. SSH carries the Dot’s commands to the worker; OMP passes messages between the two sessions on the worker.
+- **Same Wi-Fi or LAN only:** That isn’t enough. Starting OMP on a different machine won’t find the worker in the local mesh. For workers on different machines, use an authorized route to each worker’s host.
+
+You don’t need a public IRC server, a new port, or a new tunnel. If the Dot can’t reach the right machine and account, have it tell you what’s missing instead of changing access or settings.
+
 ## Give this repo to your Dot
 
 Paste the GitHub link and this request into your Dot chat. Fill in only enough detail to identify the host and session you mean. Don’t include secrets.
