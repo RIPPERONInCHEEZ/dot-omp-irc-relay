@@ -1,4 +1,4 @@
-# Dot ↔ OMP IRC relay
+# Dotline: Dot ↔ OMP IRC relay
 
 Give your ChatGPT Dot this link to try a private, two-way status check with a running [Oh My Pi (OMP)](https://github.com/can1357/oh-my-pi) session. There’s nothing to install from this repo. The Dot needs an existing authorized way to run commands on the same computer and OS account as OMP. The target session must be live, and OMP’s cross-instance messaging must already be enabled.
 
