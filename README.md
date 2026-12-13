@@ -66,6 +66,10 @@ An optional local setup uses a private inbox and a scheduled Dot check. It needs
 
 This is an optional setup, not part of the no-install quick start. Keep ordinary relay use unchanged unless you intentionally set up and test an inbox.
 
+### Optional: wake on a private GitHub signal
+
+Keep the local inbox and scheduled check, then send an opaque wake token through one private GitHub PR. The actual notice stays on the worker. See the [private wake setup and verification checklist](docs/private-wake.md). The no-install quick start is unchanged.
+
 ### Make the send request plain language
 
 For your own setup, add a short rule to OMP’s user-level `AGENTS.md`: when the owner says **“Send my Dot: <message>”**, verify the local receiver, generate the notice ID, use the directed OMP write, and check the inbox receipt. The owner should not have to paste a PID, ID, or protocol payload. If the receiver is missing, stop instead of broadcasting or searching across machines. No message should go outside the already authorized local route.
