@@ -66,6 +66,16 @@ An optional local setup uses a private inbox and a scheduled Dot check. It needs
 
 This is an optional setup, not part of the no-install quick start. Keep ordinary relay use unchanged unless you intentionally set up and test an inbox.
 
+### After a desktop update or restart
+
+The desktop app can reopen without restoring the computer connection your Dot uses. Before relying on incoming notices again:
+
+1. Confirm the computer is connected and the Dot’s scheduled task can reach the worker as the same authorized OS account. Reattach the same computer if needed; don’t widen access.
+2. Send one harmless, uniquely identified notice. Check that it was queued, reported privately once, and acknowledged. An OMP receipt alone does not verify those steps.
+3. If the optional fast wake is enabled, check that a real event retrieved the notice and that the next scheduled poll did not report it again. Test polling without a wake signal in a test inbox.
+
+If delivery stalls, keep the original notice in your ordinary handoff and check its ID before retrying. The inbox is bounded by its configured capacity and retention. Polling can recover a notice that is still queued, not one that was never queued, dropped, or expired. Have the owner inspect queue status and restore the existing access before replaying anything. Don’t clear the queue to make a test pass, and don’t put credentials or other secrets in notices.
+
 ### Optional: wake on a private GitHub signal
 
 Keep the local inbox and scheduled check, then send an opaque wake token through one private GitHub PR. The actual notice stays on the worker. See the [private wake setup and verification checklist](docs/private-wake.md). The no-install quick start is unchanged.
