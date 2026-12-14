@@ -9,7 +9,7 @@ Start with [Dotline’s local inbox and scheduled check](../README.md#incoming-m
 3. A Dot task subscribed to comments on that exact PR wakes. It verifies the comment and checks the token with the worker over the same authorized route the local check uses.
 4. The Dot reads the actual notice from the local inbox. It reports it privately and acknowledges it only after delivery. The scheduled check remains the fallback.
 
-No notice text, OMP session ID, project name, host address, or credential belongs in the GitHub signal. GitHub still sees the private repository, account, and event timestamps; the event is not metadata-free. Nothing needs a new inbound port. The worker and Dot’s authorized route must still be reachable.
+No notice text, priority label, OMP session ID, project name, host address, or credential belongs in the GitHub signal. GitHub still sees the private repository, account, and event timestamps; the event is not metadata-free. Nothing needs a new inbound port. The worker and Dot’s authorized route must still be reachable.
 
 ## Set it up
 
@@ -21,6 +21,8 @@ No notice text, OMP session ID, project name, host address, or credential belong
 6. **Test before enabling ongoing sends.** Post one dummy signal, observe the genuine event wake, verify the worker read over SSH, and time the whole path. A successful comment is not proof of a wake. Then test one harmless OMP notice; confirm one private delivery, a matching local acknowledgment, and no duplicate when the next scheduled poll runs.
 
 The fast wake and scheduled poll use the same authorized route to read the worker’s inbox. A GitHub comment can wake the Dot, but it cannot reconnect a disconnected desktop or reach an offline worker. The receiver can keep queuing, within its capacity, only while it is running and reachable by the local OMP sessions. Follow the [post-update smoke checklist](../README.md#after-a-desktop-update-or-restart) after reconnecting. Do not send secrets through either path.
+
+If you opt into [priorities and digests](priorities.md), let the Dot assess priority after it reads the private notice, not from the GitHub signal. The scheduled check still handles urgent notices that miss the fast wake.
 
 If only the GitHub connector or credential fails, keep scheduled retrieval in place. To return to local-only, the owner can disable the optional sender and its event subscription; if retiring the bridge, revoke its repo-only token. Don’t discard pending notices as part of recovery.
 

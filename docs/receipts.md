@@ -11,7 +11,7 @@ You can use the [temporary OMP relay](../README.md#give-this-repo-to-your-dot) w
 | Unknown | There is no row for that ID right now. The receiver may not have written it yet, it may not have accepted it, or the receipt may have expired. |
 | Unavailable | The status source cannot be read. Delivery is unconfirmed. |
 
-An OMP transport receipt and an optional private GitHub wake token each prove a different step. Neither replaces this receipt. A lookup immediately after a native write can be too early; retain the exact same ID and check again. Don't automatically resend a notice on a timeout or an unknown result.
+If notices are [grouped into a digest](priorities.md), a queued receipt can stay queued until that digest is accepted. An urgent label is not an acknowledgment. An OMP transport receipt and an optional private GitHub wake token each prove a different step. Neither replaces this receipt. A lookup immediately after a native write can be too early; retain the exact same ID and check again. Don't automatically resend a notice on a timeout or an unknown result.
 
 ## Try it in one session
 

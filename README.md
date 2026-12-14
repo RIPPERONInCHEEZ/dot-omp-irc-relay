@@ -88,6 +88,10 @@ Keep the local inbox and scheduled check, then send an opaque wake token through
 
 The [read-only receipt extension](docs/receipts.md) adds `/dotline-status <id>` and the agent tool `dotline_status` for a private inbox you already operate. A confirmed receipt means the private chat accepted the Dot's post, not that a person read it. Keep the same notice ID if the next check is needed. This optional extension does not replace the no-install quick start.
 
+### Optional: priorities and fewer notifications
+
+Add `UPDATE`, `ACTION`, or `URGENT` to a plain-text notice. The receiver can put owner actions first in the next project-grouped digest and let major blockers or genuine risks through the [optional fast wake](docs/private-wake.md). Unlabeled notices still work; a sender’s label never forces an alert. See the [priority convention and test checklist](docs/priorities.md).
+
 ### Make the send request plain language
 
 For your own setup, ask the agent to suggest a short rule using the [workflow template](docs/agent-workflows.md): when the owner says **“Send my Dot: <message>”**, verify the local receiver, generate the notice ID, use the directed OMP write, and check the inbox receipt. The owner should not have to paste a PID, ID, or protocol payload. If the receiver is missing, stop instead of broadcasting or searching across machines. No message should go outside the already authorized local route.
