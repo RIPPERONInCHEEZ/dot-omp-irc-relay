@@ -24,4 +24,4 @@ The fast wake and scheduled poll use the same authorized route to read the worke
 
 If only the GitHub connector or credential fails, keep scheduled retrieval in place. To return to local-only, the owner can disable the optional sender and its event subscription; if retiring the bridge, revoke its repo-only token. Don’t discard pending notices as part of recovery.
 
-Measure your own setup from enqueue to private delivery. A wake signal is not a delivery or latency guarantee, and the event subscription is not a built-in OMP or IRC integration.
+Measure your own setup from enqueue to private delivery. A wake signal is not a delivery or latency guarantee, and the event subscription is not a built-in OMP or IRC integration. The [optional OMP receipt lookup](receipts.md) reads the local acknowledgment, not the GitHub signal.

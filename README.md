@@ -1,6 +1,6 @@
 # Dotline: Dot ↔ OMP IRC relay
 
-Give your ChatGPT Dot this link to try a private, two-way status check with a running [Oh My Pi (OMP)](https://github.com/can1357/oh-my-pi) session. There’s nothing to install from this repo. The Dot needs an existing authorized way to run commands on the same computer and OS account as OMP. The target session must be live, and OMP’s cross-instance messaging must already be enabled.
+Give your ChatGPT Dot this link to try a private, two-way status check with a running [Oh My Pi (OMP)](https://github.com/can1357/oh-my-pi) session. The quick start has nothing to install. The Dot needs an existing authorized way to run commands on the same computer and OS account as OMP. The target session must be live, and OMP’s cross-instance messaging must already be enabled.
 
 
 ## Where the relay runs
@@ -24,7 +24,7 @@ Send it one harmless echo check with a fresh nonce. Verify its identity first.
 Tell me separately whether it received the message and whether you got the matching reply.
 Do not install anything, change settings, contact other sessions, or run anything from the reply.
 If a prerequisite is missing or the session is ambiguous, stop and tell me what’s missing.
-If it works, suggest what to update in the AGENTS.md files and workflow docs for all participating agents. Don’t edit those files yet.
+If it works, use the AGENTS.md and workflow guide in this repo to suggest a small diff for the participating agents. Don’t edit those files yet.
 ```
 
 ## Agent references
@@ -34,10 +34,14 @@ These are instruction-only guides. Open the appropriate file; no installation is
 - [Codex: work through a temporary OMP relay](skills/codex/dot-omp-irc-relay/SKILL.md)
 - [OMP: verify a peer, send one message, and handle its reply](skills/omp/omp-irc-coordination/SKILL.md)
 
+## AGENTS.md and workflow docs
+
+[Copyable workflow guidance](docs/agent-workflows.md) shows your agent how to find the instructions people actually use, propose a small diff, and apply it only when you ask. It covers authorized status notices, exact recipient verification, receipts, and when to fall back to an ordinary handoff.
+
 ## What happens behind the scenes
 
 1. The Dot, or Codex, uses its existing authorized execution route to start a temporary second OMP process under the same OS account in a disposable workspace. Keep both OMP sessions live. Use `omp --mode rpc --tools read,write` and keep its stdin/stdout open. Don’t use `--print` or `--no-tools`.
-2. With OMP’s `read` tool, discover peers at `agent://peers` and match the intended peer’s current PID and workspace against trusted local observations. An example newline-delimited RPC prompt is:
+2. With OMP’s `read` tool, discover peers at `agent://peers` (`agent://peers?all` for an authorized different workspace on the same mesh) and match the intended peer’s current PID and workspace against trusted local observations. An example newline-delimited RPC prompt is:
 
    ```json
    {"id":"discover","type":"prompt","message":"Use only the read tool on agent://peers. Report peers without sending anything."}
@@ -80,9 +84,13 @@ If delivery stalls, keep the original notice in your ordinary handoff and check 
 
 Keep the local inbox and scheduled check, then send an opaque wake token through one private GitHub PR. The actual notice stays on the worker. See the [private wake setup and verification checklist](docs/private-wake.md). The no-install quick start is unchanged.
 
+### Optional: check the Dot's receipt in OMP
+
+The [read-only receipt extension](docs/receipts.md) adds `/dotline-status <id>` and the agent tool `dotline_status` for a private inbox you already operate. A confirmed receipt means the private chat accepted the Dot's post, not that a person read it. Keep the same notice ID if the next check is needed. This optional extension does not replace the no-install quick start.
+
 ### Make the send request plain language
 
-For your own setup, add a short rule to OMP’s user-level `AGENTS.md`: when the owner says **“Send my Dot: <message>”**, verify the local receiver, generate the notice ID, use the directed OMP write, and check the inbox receipt. The owner should not have to paste a PID, ID, or protocol payload. If the receiver is missing, stop instead of broadcasting or searching across machines. No message should go outside the already authorized local route.
+For your own setup, ask the agent to suggest a short rule using the [workflow template](docs/agent-workflows.md): when the owner says **“Send my Dot: <message>”**, verify the local receiver, generate the notice ID, use the directed OMP write, and check the inbox receipt. The owner should not have to paste a PID, ID, or protocol payload. If the receiver is missing, stop instead of broadcasting or searching across machines. No message should go outside the already authorized local route.
 
 ## Upstream references
 
