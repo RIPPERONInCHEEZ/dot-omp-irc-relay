@@ -100,3 +100,7 @@ For your own setup, ask the agent to suggest a short rule using the [workflow te
 
 - [OMP 19.4.5 CLI](https://github.com/can1357/oh-my-pi/blob/v19.4.5/docs/cli-reference.md) and [RPC framing and events](https://github.com/can1357/oh-my-pi/blob/v19.4.5/docs/rpc.md)
 - [OMP 19.4.5 write tool](https://github.com/can1357/oh-my-pi/blob/v19.4.5/docs/tools/write.md) and [cross-instance opt-in](https://github.com/can1357/oh-my-pi/commit/1151c1d18208b9ca48b0e29304ffff0961514362)
+
+## License
+
+Original software and documentation in this repository are available under the [MIT License](LICENSE). Third-party dependencies and materials retain their applicable licenses.
